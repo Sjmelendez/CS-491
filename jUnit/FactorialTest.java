@@ -1,42 +1,58 @@
-
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorialTest {
 
-    public static void main(String[] args) {
+    // Equivalence Partitioning
 
-        // Equivalence partitioning
-        test(-25, "IllegalArgumentException");
-        test(5, "120");
-        test(123, "IllegalArgumentException");
-
-        // Boundary value testing
-        test(0, "1");
-        test(12, "479001600");
-        test(-1, "IllegalArgumentException");
-        test(1, "1");
-        test(11, "39916800");
-        test(13, "IllegalArgumentException");
+    @Test
+    public void testC1() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Factorial.factorial(-25));
     }
 
-    public static void test(int n, String expected) {
-        String actual;
+    @Test
+    public void testC2() {
+        assertEquals(120, Factorial.factorial(5));
+    }
 
-        try {
-            actual = String.valueOf(Factorial.factorial(n));
-        } catch (IllegalArgumentException e) {
-            actual = "IllegalArgumentException";
-        }
+    @Test
+    public void testC3() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Factorial.factorial(123));
+    }
 
-        System.out.println("Input: " + n);
-        System.out.println("Expected: " + expected);
-        System.out.println("Actual: " + actual);
+    // Boundary Value Analysis
 
-        if (expected.equals(actual)) {
-            System.out.println("Pass");
-        } else {
-            System.out.println("Fail");
-        }
+    @Test
+    public void testZero() {
+        assertEquals(1, Factorial.factorial(0));
+    }
 
-        System.out.println();
+    @Test
+    public void testTwelve() {
+        assertEquals(479001600, Factorial.factorial(12));
+    }
+
+    @Test
+    public void testNegativeOne() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Factorial.factorial(-1));
+    }
+
+    @Test
+    public void testOne() {
+        assertEquals(1, Factorial.factorial(1));
+    }
+
+    @Test
+    public void testEleven() {
+        assertEquals(39916800, Factorial.factorial(11));
+    }
+
+    @Test
+    public void testThirteen() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Factorial.factorial(13));
     }
 }
